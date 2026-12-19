@@ -1,23 +1,46 @@
 # library_management2
 
-
-FastAPI + raw PostgreSQL (psycopg, no ORM) se bana Library CRUD project.
+A Library CRUD project built using FastAPI and raw PostgreSQL (psycopg), without using an ORM.
 
 ## Setup
-1. `python -m venv venv` aur `venv\Scripts\activate`
-2. `pip install -r requirements.txt`
-3. `.env.example` ko copy karke `.env` banao aur apna password daalo
-4. PostgreSQL mein database banao aur `schema.sql` chalao
-5. `python -m uvicorn main:app --reload`
+
+1. Create a virtual environment:
+   ```bash
+   python -m venv venv
+   ```
+
+2. Activate the virtual environment:
+   ```bash
+   venv\Scripts\activate
+   ```
+
+3. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. Copy `.env.example` to `.env` and add your database password.
+
+5. Create a database in PostgreSQL and execute `schema.sql`.
+
+6. Run the application:
+   ```bash
+   python -m uvicorn main:app --reload
+   ```
 
 ## Endpoints
-| Method | URL | Kaam |
-|--------|-----|------|
-| POST | /books | Nayi book |
-| GET | /books | Saari books (limit, offset) |
-| GET | /books/{id} | Ek book |
-| PUT | /books/{id} | Poora update |
-| PATCH | /books/{id} | Thoda update |
-| DELETE | /books/{id} | Delete |
 
-Docs: http://127.0.0.1:8000/docs
+| Method | URL | Description |
+|--------|-----|-------------|
+| POST | `/books` | Add a new book |
+| GET | `/books` | Retrieve all books (limit, offset) |
+| GET | `/books/{id}` | Retrieve a single book |
+| PUT | `/books/{id}` | Completely update a book |
+| PATCH | `/books/{id}` | Partially update a book |
+| DELETE | `/books/{id}` | Delete a book |
+
+## API Documentation
+
+Once the application is running, access the interactive API documentation at:
+
+http://127.0.0.1:8000/docs

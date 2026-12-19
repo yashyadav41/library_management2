@@ -80,7 +80,7 @@ def update_book(book: Book, book_id: int = Path(gt=0)):
 @app.patch("/books/{book_id}")
 def patch_book(book: BookPatch, book_id: int = Path(gt=0)):
     if not book.model_dump(exclude_none=True):
-        raise HTTPException(status_code=400, detail="Kam se kam ek field bhejo")
+        raise HTTPException(status_code=400, detail="atleast, send a field")
     with get_connection() as conn:
         cur = conn.cursor()
         cur.execute(
